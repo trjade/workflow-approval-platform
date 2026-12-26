@@ -1,4 +1,4 @@
-# Workflow Approval Platform (Banking System Backend)
+# Workflow Approval Platform
 
 A Golang-based banking backend proof of concept that demonstrates a **maker-checker approval workflow** for account nominee and beneficiary changes. The application uses role-based policy checks to separate the user who initiates a change (maker) from the authorized user who approves or rejects it (checker).
 
