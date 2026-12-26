@@ -1,8 +1,8 @@
 # Workflow Approval Platform
 
-A Golang-based banking backend proof of concept that demonstrates a **maker-checker approval workflow** for account nominee and beneficiary changes. The application uses role-based policy checks to separate the user who initiates a change (maker) from the authorized user who approves or rejects it (checker).
+A Golang-based workflow-approval-platform proof of concept that demonstrates a **maker-checker approval workflow** for account nominee and beneficiary changes. The application uses role-based policy checks to separate the user who initiates a change (maker) from the authorized user who approves or rejects it (checker).
 
-> **Project status:** Proof of concept (POC). This repository demonstrates selected banking workflows and backend design concepts; it is not a complete production banking system.
+> **Project status:** Proof of concept (POC). This repository demonstrates selected approval workflows and backend design concepts; it is not a complete production approval system.
 
 ## Key capabilities implemented
 
@@ -319,4 +319,5 @@ The following are potential next steps, not claims about functionality already c
 
 ## Disclaimer
 
-This repository is an educational banking backend POC intended to demonstrate Go backend development, API design, role/policy authorization, persistence and event-driven integration. It is not intended for real financial transactions or production banking use.
+This repository is a workflow-approval-platform POC intended to demonstrate Go backend development, API design, role/policy authorization, persistence and event-driven integration. 
+It is not intended for real financial transactions or production banking use.
