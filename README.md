@@ -1,14 +1,14 @@
 # Workflow Approval Platform
 
-A Golang-based workflow-approval-platform proof of concept that demonstrates a **maker-checker approval workflow** for account nominee and beneficiary changes. The application uses role-based policy checks to separate the user who initiates a change (maker) from the authorized user who approves or rejects it (checker).
+A Golang-based banking backend proof of concept that demonstrates a **maker-checker approval workflow** for account nominee and beneficiary changes. The application uses role-based policy checks to separate the user who initiates a change (maker) from the authorized user who approves or rejects it (checker).
 
-> **Project status:** Proof of concept (POC). This repository demonstrates selected approval workflows and backend design concepts; it is not a complete production approval system.
+> **Project status:** Proof of concept (POC). This repository demonstrates selected banking workflows and backend design concepts; it is not a complete production banking system.
 
 ## Key capabilities implemented
 
 - **User registration and login** with password hashing and JWT-based authentication.
 - **Role- and policy-based access control** using Gin middleware.
-- **Maker-checker approval requests** for account nominee and account beneficiary operations.
+- **Maker-checker approval requests** for the currently implemented account nominee and account beneficiary operations.
 - **Checker validation:** a maker cannot approve their own request; only the configured checker roles and matching approval policies can decide a pending request.
 - **Approval and rejection:** approval invokes the corresponding operation executor; rejection requires a reason.
 - **Account, nominee and beneficiary APIs**, including account-to-nominee and account-to-beneficiary mappings.
@@ -17,6 +17,12 @@ A Golang-based workflow-approval-platform proof of concept that demonstrates a *
 - **Kafka event publishing and consumers** for nominee and beneficiary events.
 - **Structured logging**, request IDs, recovery middleware and centralized response helpers.
 - **Swagger API documentation** generated with Swaggo.
+
+## Tenant-aware approval model
+
+The project demonstrates an approval capability that can be used by different transaction-oriented applications. The maker-checker pattern is not inherently limited to banking: a consuming system can submit an operation for approval, and an authorized checker can review the request before the corresponding operation is executed.
+
+In the current POC, the implemented operation examples relate to account nominee and beneficiary changes. Broader use across other transaction types is the platform's intended direction; additional transaction adapters, tenant configuration and policy rules would be needed as those use cases are introduced.
 
 ## Technology stack
 
@@ -150,7 +156,7 @@ Example `.env`:
 
 ```dotenv
 APP_ENV=development
-APP_NAME=Banking-System
+APP_NAME=Workflow-Approval-Platform
 APP_PORT=8080
 DB_HOST=localhost
 DB_PORT=27017
@@ -319,5 +325,4 @@ The following are potential next steps, not claims about functionality already c
 
 ## Disclaimer
 
-This repository is a workflow-approval-platform POC intended to demonstrate Go backend development, API design, role/policy authorization, persistence and event-driven integration. 
-It is not intended for real financial transactions or production banking use.
+This repository is an educational proof of concept for a tenant-aware approval platform. It demonstrates Go backend development, maker-checker workflows, role/policy authorization, persistence and event-driven integration. Although the current sample operations are account nominee and beneficiary changes, the platform concept is intended to be reusable by different transaction systems. It is not a production-ready approval service and should not be used to authorize real financial or business transactions without further security, reliability, isolation and operational work.
